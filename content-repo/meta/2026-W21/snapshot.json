@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "week": "2026-W21",
+  "generated_at": "2026-05-25T03:00:00+00:00",
+  "advisor_weights": {
+    "simulation": 0.65,
+    "meta_tier": 0.25,
+    "heuristic": 0.10
+  },
+  "heroes": [
+    {
+      "hero_id": "HERO_DEMO_RAFAAM",
+      "name": "示例：拉法姆",
+      "avg_placement": 3.6,
+      "pick_rate": 0.06,
+      "tier": "S"
+    },
+    {
+      "hero_id": "HERO_DEMO_TESS",
+      "name": "示例：泰丝",
+      "avg_placement": 4.1,
+      "pick_rate": 0.05,
+      "tier": "A"
+    },
+    {
+      "hero_id": "HERO_DEMO_KAEL",
+      "name": "示例：凯尔",
+      "avg_placement": 4.4,
+      "pick_rate": 0.04,
+      "tier": "B"
+    }
+  ],
+  "comps": [
+    {
+      "name": "亡灵流",
+      "avg_placement": 3.4,
+      "pivot_turn": 6,
+      "key_card_ids": ["BG_DEMO_GHOUL"]
+    },
+    {
+      "name": "圣盾鱼人",
+      "avg_placement": 3.9,
+      "pivot_turn": 5,
+      "key_card_ids": ["BG_DEMO_DIVINE_SHIELD"]
+    }
+  ]
+}

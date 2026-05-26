@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "signature": null,
+  "generated_at": "2026-05-26T03:00:00+00:00",
+  "builds": {
+    "999999": {
+      "cards": {
+        "url": "http://127.0.0.1:8089/builds/example/cards.json",
+        "sha256": "d09c6ca867a4a9d9df766e60f2d96eb424f3632f3bcee7d8a29a44d06f28d855"
+      },
+      "abilities": {
+        "url": "http://127.0.0.1:8089/builds/example/abilities.json",
+        "sha256": "d9abcdc6a7e15d30845e98db52b4f62b5958ee163097b15ba5281448cabacc6d"
+      },
+      "heroes": {
+        "url": "http://127.0.0.1:8089/builds/example/heroes.json",
+        "sha256": "a60dd213e378a5d3bfd31becda03f8f325c19988bdfe774825b8505bd8d02392"
+      }
+    }
+  },
+  "meta_latest": {
+    "week": "2026-W21",
+    "url": "http://127.0.0.1:8089/meta/2026-W21/snapshot.json",
+    "sha256": "2e5ce7d850aaa95dc74868b4e7936db6c7c3f9cfe3a81fd9ae4d000aeac71da5"
+  }
+}

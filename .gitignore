@@ -1,0 +1,54 @@
+# Python ----------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+*.egg
+*.so
+.Python
+.venv/
+venv/
+env/
+
+# Tests / tooling caches ------------------------------------------------------
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.hypothesis/
+
+# Node / Electron -------------------------------------------------------------
+node_modules/
+dist/
+out/
+build/
+.cache/
+*.tsbuildinfo
+.vite/
+
+# Logs / runtime artifacts ----------------------------------------------------
+*.log
+/tmp/hsbg-logs/
+/tmp/hsbg-cache/
+
+# Local runtime caches the assistant creates at $HOME -------------------------
+.hsbg-assistant/
+
+# IDE / editor settings -------------------------------------------------------
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# Secrets ---------------------------------------------------------------------
+.env
+.env.*
+*.pem
+!content-repo/public_key.pem        # public key is meant to ship

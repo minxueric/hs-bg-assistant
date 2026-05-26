@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build": 999999,
+  "abilities": [
+    {
+      "card_id": "BG_DEMO_VANILLA",
+      "name": "Vanilla (no ability)",
+      "tags": ["NEUTRAL"]
+    },
+    {
+      "card_id": "BG_DEMO_DIVINE_SHIELD",
+      "name": "Divine Shield Murloc",
+      "tags": ["MURLOC"],
+      "triggers": [
+        {
+          "on": "ON_PLAY",
+          "do": { "type": "GIVE_DIVINE_SHIELD" }
+        }
+      ]
+    },
+    {
+      "card_id": "BG_DEMO_GHOUL",
+      "name": "Ghoul (undead synergy)",
+      "tags": ["UNDEAD"],
+      "triggers": [
+        {
+          "on": "FRIENDLY_MINION_DIES",
+          "filter": { "race": "UNDEAD", "not_self": true },
+          "do": { "type": "BUFF_SELF", "attack": 2, "health": 0 }
+        }
+      ]
+    },
+    {
+      "card_id": "BG_DEMO_REBORN_KING",
+      "name": "Reborn fighter",
+      "tags": ["NEUTRAL"],
+      "triggers": [
+        {
+          "on": "ON_PLAY",
+          "do": { "type": "GIVE_REBORN" }
+        }
+      ]
+    },
+    {
+      "card_id": "BG_DEMO_PIRATE_LEADER",
+      "name": "Pirate Leader",
+      "tags": ["PIRATE"],
+      "triggers": [
+        {
+          "on": "ON_TURN_START",
+          "do": { "type": "BUFF_FRIENDLY", "attack": 1, "health": 1 }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "divine-shielded 4/2 vs 5/5",
+  "comment": "DS 4/2 trades evenly with 5/5: own swings 4 (5/5 → 5/1), shield absorbs the 5; then 5/1 returns 5 vs 4 — both die. Always ties.",
+  "own": {
+    "minions": [
+      {
+        "card_id": "OWN_DS",
+        "name": "DS 4/2",
+        "attack": 4,
+        "health": 2,
+        "max_health": 2,
+        "divine_shield": true
+      }
+    ],
+    "hp": 30,
+    "tavern_tier": 4
+  },
+  "opp": {
+    "minions": [
+      { "card_id": "OPP_5_5", "name": "Vanilla 5/5", "attack": 5, "health": 5, "max_health": 5, "tier": 4 }
+    ],
+    "hp": 30,
+    "tavern_tier": 4
+  },
+  "expected": { "min_tie": 0.95 }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "vanilla 3-3 vs two 2-2",
+  "comment": "Vanilla trade: 3/3 kills one 2/2 (becomes 3/1), the second 2/2 returns the favor. Always ties.",
+  "own": {
+    "minions": [
+      { "card_id": "OWN_A", "name": "Own 3/3", "attack": 3, "health": 3, "max_health": 3 }
+    ],
+    "hp": 30,
+    "tavern_tier": 3
+  },
+  "opp": {
+    "minions": [
+      { "card_id": "OPP_A", "name": "Opp 2/2", "attack": 2, "health": 2, "max_health": 2 },
+      { "card_id": "OPP_B", "name": "Opp 2/2", "attack": 2, "health": 2, "max_health": 2 }
+    ],
+    "hp": 30,
+    "tavern_tier": 3
+  },
+  "expected": { "min_tie": 0.95 }
+}

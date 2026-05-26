@@ -1,0 +1,34 @@
+name: aggregate-meta
+
+# Generates the weekly meta snapshot by combining Firestone, HSReplay and the
+# Chinese community sources. Runs daily and only commits when the snapshot
+# differs from the existing one.
+
+on:
+  schedule:
+    - cron: "47 3 * * *"   # 03:47 UTC every day
+  workflow_dispatch: {}
+
+jobs:
+  aggregate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install httpx pydantic beautifulsoup4
+      - name: Aggregate meta from all providers
+        run: python scripts/aggregate_meta.py
+      - name: Open PR if changed
+        uses: peter-evans/create-pull-request@v6
+        with:
+          branch: auto/meta-update
+          title: "chore(meta): refresh weekly snapshot"
+          body: |
+            Automated meta snapshot refresh (Firestone + HSReplay + CN sources).
+          commit-message: "chore(meta): refresh weekly snapshot"
+          delete-branch: true

@@ -1,0 +1,47 @@
+[project]
+name = "hs-bg-assistant"
+version = "0.1.0"
+description = "Hearthstone Battlegrounds real-time assistant: win-rate prediction & strategy advisor"
+requires-python = ">=3.11"
+authors = [{ name = "hs-bg-assistant contributors" }]
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.27",
+    "websockets>=12.0",
+    "watchfiles>=0.21",
+    "pydantic>=2.6",
+    "httpx>=0.27",
+    "typer>=0.12",
+    "rich>=13.7",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "ruff>=0.4",
+    "mypy>=1.10",
+]
+ocr = [
+    "opencv-python>=4.9",
+    "mss>=9.0",
+    "numpy>=1.26",
+]
+
+[project.scripts]
+hsbg = "hsbg.main:app"
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

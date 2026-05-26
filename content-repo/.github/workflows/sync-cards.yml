@@ -1,0 +1,35 @@
+name: sync-hearthstonejson
+
+# Polls HearthstoneJSON for new Hearthstone builds and opens a PR with the new
+# cards.json + manifest entry. This is the mechanism that keeps the assistant
+# in sync with patches automatically.
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"   # every 6 hours, offset minute to avoid contention
+  workflow_dispatch: {}
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install httpx pydantic
+      - name: Fetch latest HearthstoneJSON builds
+        run: python scripts/sync_hearthstonejson.py
+      - name: Open PR if changed
+        uses: peter-evans/create-pull-request@v6
+        with:
+          branch: auto/cards-update
+          title: "chore(cards): sync HearthstoneJSON"
+          body: |
+            Automated card-data sync from HearthstoneJSON.
+            Review the manifest diff, then merge to make the new build available.
+          commit-message: "chore(cards): sync HearthstoneJSON"
+          delete-branch: true

@@ -1,0 +1,33 @@
+name: validate-pr
+
+# CI gate for every PR: schema-validates abilities, scans plugins for sandbox
+# escape attempts, and runs the golden-battle regression suite from the
+# backend repo (checked out as a sibling).
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout content repo
+        uses: actions/checkout@v4
+        with:
+          path: content
+      - name: Checkout backend (for the validator + golden battles)
+        uses: actions/checkout@v4
+        with:
+          repository: hs-bg-assistant/hs-bg-assistant
+          path: backend
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -e backend/backend[dev]
+      - name: Validate DSL
+        run: python backend/scripts/validate_abilities_dsl.py content/builds
+      - name: Validate plugin sandbox
+        run: python backend/scripts/validate_plugins.py content/builds
+      - name: Run golden battles
+        run: pytest backend/backend/tests -k golden -q
